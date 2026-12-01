@@ -1,0 +1,20 @@
+name: verify
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "30 6 * * *"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the register
+        run: python3 verify.py
+      - name: Check the verifier against the spec's vectors and the T1 tests
+        run: |
+          python3 verify.py --self-test tests/test_vectors.json
+          python3 -m unittest discover -s tests -v
