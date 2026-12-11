@@ -1,0 +1,216 @@
+{
+  "format_version": "1",
+  "note": "Test vectors for docs/SEALING_FORMAT.md. Salts here are derived from fixed text so anyone can recompute them; real salts are random. Values are invented.",
+  "records": [
+    {
+      "record": {
+        "schema": "losenergy.record/1",
+        "kind": "estimate",
+        "subject": "LON:UKW",
+        "quantity": "generation",
+        "unit": "MWh",
+        "value": "5123456.7",
+        "period_start": "2026-01-01",
+        "period_end": "2026-12-31",
+        "method": "model",
+        "method_version": "test-1",
+        "code_commit": "0123456789abcdef0123456789abcdef01234567",
+        "data_versions": {
+          "b1610": "2026-12-30",
+          "ownership_map": "9f2c1d0a"
+        },
+        "made_at": "2026-12-31T05:20:11Z"
+      },
+      "canonical_text": "{\"code_commit\":\"0123456789abcdef0123456789abcdef01234567\",\"data_versions\":{\"b1610\":\"2026-12-30\",\"ownership_map\":\"9f2c1d0a\"},\"kind\":\"estimate\",\"made_at\":\"2026-12-31T05:20:11Z\",\"method\":\"model\",\"method_version\":\"test-1\",\"period_end\":\"2026-12-31\",\"period_start\":\"2026-01-01\",\"quantity\":\"generation\",\"schema\":\"losenergy.record/1\",\"subject\":\"LON:UKW\",\"unit\":\"MWh\",\"value\":\"5123456.7\"}",
+      "salt": "b9ce265420c6795fa0dd122d60b7618ea622f975039cb3fc5d441aabdecac615",
+      "commitment": "9acf9e86478ae51574516ebe126133ebdb067f76d6f3c5ef13c0366ec9e5ba08"
+    },
+    {
+      "record": {
+        "schema": "losenergy.record/1",
+        "kind": "rule",
+        "subject": "LosEnergy",
+        "title": "B7 claim rule",
+        "document_path": "docs/B7_CLAIM_RULE.md",
+        "document_sha256": "9ec1658a4b9b10d6e951ef0fdca75ac2c4532594e1a044d32946d66e2267051f",
+        "made_at": "2026-12-31T05:20:12Z"
+      },
+      "canonical_text": "{\"document_path\":\"docs/B7_CLAIM_RULE.md\",\"document_sha256\":\"9ec1658a4b9b10d6e951ef0fdca75ac2c4532594e1a044d32946d66e2267051f\",\"kind\":\"rule\",\"made_at\":\"2026-12-31T05:20:12Z\",\"schema\":\"losenergy.record/1\",\"subject\":\"LosEnergy\",\"title\":\"B7 claim rule\"}",
+      "salt": "778264764123a46b0475ecc70344ae7073593683d0b61ccd04d93115cb7f05cd",
+      "commitment": "68ba8933eefbbc55d30409c4f5a23280767bfa378e39d5422c744b9c394ccfe1"
+    },
+    {
+      "record": {
+        "schema": "losenergy.record/1",
+        "kind": "flag",
+        "subject": "farm:Ørsted test — Walney",
+        "notes": "line one\nline two \"quoted\"\tand a tab",
+        "value": "-0.5",
+        "period_start": "2026-12-28",
+        "period_end": null,
+        "made_at": "2026-12-31T05:20:13Z"
+      },
+      "canonical_text": "{\"kind\":\"flag\",\"made_at\":\"2026-12-31T05:20:13Z\",\"notes\":\"line one\\nline two \\\"quoted\\\"\\tand a tab\",\"period_end\":null,\"period_start\":\"2026-12-28\",\"schema\":\"losenergy.record/1\",\"subject\":\"farm:Ørsted test — Walney\",\"value\":\"-0.5\"}",
+      "salt": "26c0b754e77d7840ac87ea098034581d26a21aceba52a22de6365ab446b5be7f",
+      "commitment": "3a8f1da01bbdc3e14ee5e7e35963fab4d65083b58920d6d942fe5172ea437f6c"
+    },
+    {
+      "record": {
+        "schema": "losenergy.record/1",
+        "kind": "call",
+        "subject": "LON:TRIG",
+        "quantity": "generation_vs_budget",
+        "unit": "percent",
+        "value": "4.9",
+        "made_at": "2027-01-01T05:20:00Z",
+        "refs": [
+          1,
+          2
+        ],
+        "final": true
+      },
+      "canonical_text": "{\"final\":true,\"kind\":\"call\",\"made_at\":\"2027-01-01T05:20:00Z\",\"quantity\":\"generation_vs_budget\",\"refs\":[1,2],\"schema\":\"losenergy.record/1\",\"subject\":\"LON:TRIG\",\"unit\":\"percent\",\"value\":\"4.9\"}",
+      "salt": "7cb72e77fd3fe7b2b5ac413fb4570db907c78c6438548cfdc5c2e18300476030",
+      "commitment": "c8c6d17d1a21ef6ad9be1045c7cf0dc8f14c8456618e9e31ac6b2795fa6cf9de"
+    },
+    {
+      "record": {
+        "schema": "losenergy.record/1",
+        "kind": "test",
+        "subject": "T1",
+        "value": "0",
+        "made_at": "2027-01-01T05:20:01Z"
+      },
+      "canonical_text": "{\"kind\":\"test\",\"made_at\":\"2027-01-01T05:20:01Z\",\"schema\":\"losenergy.record/1\",\"subject\":\"T1\",\"value\":\"0\"}",
+      "salt": "5d9b351b62adfcf9482185d8340dad70a55045610c263fe9c1e606e3ddebfb14",
+      "commitment": "0bb2beee36182e98631b48e509e59c4a4fec0754cadad8107253c272ecf5b906"
+    }
+  ],
+  "register_lines": [
+    "{\"commitment\":\"9acf9e86478ae51574516ebe126133ebdb067f76d6f3c5ef13c0366ec9e5ba08\",\"entry_hash\":\"9b12c2f4984470d0092fad7093ffc87017b80bd077afa8d579263c725dd065bf\",\"label\":\"Greencoat UK Wind · generation · FY2026 · claim (TEST)\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"registered_at\":\"2026-12-31T05:21:00Z\",\"schema\":\"losenergy.entry/1\",\"seq\":1}\n",
+    "{\"commitment\":\"68ba8933eefbbc55d30409c4f5a23280767bfa378e39d5422c744b9c394ccfe1\",\"entry_hash\":\"b5ee365e387d0c652ddb2fd9c5ba646f5a159e0f7189f0804ccb97e812fc3414\",\"label\":\"B7 claim rule (TEST)\",\"prev\":\"9b12c2f4984470d0092fad7093ffc87017b80bd077afa8d579263c725dd065bf\",\"registered_at\":\"2026-12-31T05:21:00Z\",\"schema\":\"losenergy.entry/1\",\"seq\":2}\n",
+    "{\"commitment\":\"3a8f1da01bbdc3e14ee5e7e35963fab4d65083b58920d6d942fe5172ea437f6c\",\"entry_hash\":\"97864fa17a31a34f4b014678100e31050720c736df0cb18969505c6af3af0bee\",\"label\":\"flag · farm · week of 28 Dec 2026 (TEST)\",\"prev\":\"b5ee365e387d0c652ddb2fd9c5ba646f5a159e0f7189f0804ccb97e812fc3414\",\"registered_at\":\"2026-12-31T05:21:01Z\",\"schema\":\"losenergy.entry/1\",\"seq\":3}\n",
+    "{\"commitment\":\"c8c6d17d1a21ef6ad9be1045c7cf0dc8f14c8456618e9e31ac6b2795fa6cf9de\",\"entry_hash\":\"29f97a77e87694a2fa91f459a37bbb3ac57402bd688ddbc8ed039ebc777012b7\",\"label\":\"TRIG · generation vs budget · FY2026 (TEST)\",\"prev\":\"97864fa17a31a34f4b014678100e31050720c736df0cb18969505c6af3af0bee\",\"registered_at\":\"2027-01-01T05:21:00Z\",\"schema\":\"losenergy.entry/1\",\"seq\":4}\n",
+    "{\"commitment\":\"0bb2beee36182e98631b48e509e59c4a4fec0754cadad8107253c272ecf5b906\",\"entry_hash\":\"122fc6b6062e23a749f4a440c1ce1391dd6e1254c2a4fa627d434726ae1caa7f\",\"label\":\"test T1 (TEST)\",\"prev\":\"29f97a77e87694a2fa91f459a37bbb3ac57402bd688ddbc8ed039ebc777012b7\",\"registered_at\":\"2027-01-01T05:21:00Z\",\"schema\":\"losenergy.entry/1\",\"seq\":5}\n"
+  ],
+  "entry_hashes": [
+    "9b12c2f4984470d0092fad7093ffc87017b80bd077afa8d579263c725dd065bf",
+    "b5ee365e387d0c652ddb2fd9c5ba646f5a159e0f7189f0804ccb97e812fc3414",
+    "97864fa17a31a34f4b014678100e31050720c736df0cb18969505c6af3af0bee",
+    "29f97a77e87694a2fa91f459a37bbb3ac57402bd688ddbc8ed039ebc777012b7",
+    "122fc6b6062e23a749f4a440c1ce1391dd6e1254c2a4fa627d434726ae1caa7f"
+  ],
+  "days": [
+    {
+      "file_text": "{\"date\":\"2026-12-31\",\"first_seq\":1,\"last_seq\":3,\"made_at\":\"2026-12-31T05:22:00Z\",\"merkle_root\":\"5db1ffe2d606b2f2e5f01fcce2980015c9e633b73a9c21a17937d3d3aa1006c0\",\"prev_day\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"register_head\":\"97864fa17a31a34f4b014678100e31050720c736df0cb18969505c6af3af0bee\",\"schema\":\"losenergy.day/1\"}\n",
+      "statement_hash": "2a16f7c34a13e57b590080b4b9a594a5067a59e416f84893cc59722e28de5262"
+    },
+    {
+      "file_text": "{\"date\":\"2027-01-01\",\"first_seq\":4,\"last_seq\":5,\"made_at\":\"2027-01-01T05:22:00Z\",\"merkle_root\":\"250f3d866f26d94f5169b620baaf2241d143af67303c031dc335fd364bfcd8e7\",\"prev_day\":\"2a16f7c34a13e57b590080b4b9a594a5067a59e416f84893cc59722e28de5262\",\"register_head\":\"122fc6b6062e23a749f4a440c1ce1391dd6e1254c2a4fa627d434726ae1caa7f\",\"schema\":\"losenergy.day/1\"}\n",
+      "statement_hash": "44b7d8e838611a80ead00eec866950c0b08dd679d8fdd0634ccbcf9bd2fee932"
+    },
+    {
+      "file_text": "{\"date\":\"2027-01-02\",\"first_seq\":6,\"last_seq\":5,\"made_at\":\"2027-01-02T05:22:00Z\",\"merkle_root\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"prev_day\":\"44b7d8e838611a80ead00eec866950c0b08dd679d8fdd0634ccbcf9bd2fee932\",\"register_head\":\"122fc6b6062e23a749f4a440c1ce1391dd6e1254c2a4fa627d434726ae1caa7f\",\"schema\":\"losenergy.day/1\"}\n",
+      "statement_hash": "3a27d2fdee7b263f5593b7c85895ee72293966acc6450741527e643719ab461b"
+    }
+  ],
+  "reveals": [
+    {
+      "file_text": "{\"record\":{\"code_commit\":\"0123456789abcdef0123456789abcdef01234567\",\"data_versions\":{\"b1610\":\"2026-12-30\",\"ownership_map\":\"9f2c1d0a\"},\"kind\":\"estimate\",\"made_at\":\"2026-12-31T05:20:11Z\",\"method\":\"model\",\"method_version\":\"test-1\",\"period_end\":\"2026-12-31\",\"period_start\":\"2026-01-01\",\"quantity\":\"generation\",\"schema\":\"losenergy.record/1\",\"subject\":\"LON:UKW\",\"unit\":\"MWh\",\"value\":\"5123456.7\"},\"salt\":\"b9ce265420c6795fa0dd122d60b7618ea622f975039cb3fc5d441aabdecac615\",\"schema\":\"losenergy.reveal/1\",\"seq\":1}\n"
+    },
+    {
+      "file_text": "{\"record\":{\"document_path\":\"docs/B7_CLAIM_RULE.md\",\"document_sha256\":\"9ec1658a4b9b10d6e951ef0fdca75ac2c4532594e1a044d32946d66e2267051f\",\"kind\":\"rule\",\"made_at\":\"2026-12-31T05:20:12Z\",\"schema\":\"losenergy.record/1\",\"subject\":\"LosEnergy\",\"title\":\"B7 claim rule\"},\"salt\":\"778264764123a46b0475ecc70344ae7073593683d0b61ccd04d93115cb7f05cd\",\"schema\":\"losenergy.reveal/1\",\"seq\":2}\n"
+    },
+    {
+      "file_text": "{\"record\":{\"kind\":\"flag\",\"made_at\":\"2026-12-31T05:20:13Z\",\"notes\":\"line one\\nline two \\\"quoted\\\"\\tand a tab\",\"period_end\":null,\"period_start\":\"2026-12-28\",\"schema\":\"losenergy.record/1\",\"subject\":\"farm:Ørsted test — Walney\",\"value\":\"-0.5\"},\"salt\":\"26c0b754e77d7840ac87ea098034581d26a21aceba52a22de6365ab446b5be7f\",\"schema\":\"losenergy.reveal/1\",\"seq\":3}\n"
+    },
+    {
+      "file_text": "{\"record\":{\"final\":true,\"kind\":\"call\",\"made_at\":\"2027-01-01T05:20:00Z\",\"quantity\":\"generation_vs_budget\",\"refs\":[1,2],\"schema\":\"losenergy.record/1\",\"subject\":\"LON:TRIG\",\"unit\":\"percent\",\"value\":\"4.9\"},\"salt\":\"7cb72e77fd3fe7b2b5ac413fb4570db907c78c6438548cfdc5c2e18300476030\",\"schema\":\"losenergy.reveal/1\",\"seq\":4}\n"
+    },
+    {
+      "file_text": "{\"record\":{\"kind\":\"test\",\"made_at\":\"2027-01-01T05:20:01Z\",\"schema\":\"losenergy.record/1\",\"subject\":\"T1\",\"value\":\"0\"},\"salt\":\"5d9b351b62adfcf9482185d8340dad70a55045610c263fe9c1e606e3ddebfb14\",\"schema\":\"losenergy.reveal/1\",\"seq\":5}\n"
+    }
+  ],
+  "merkle": [
+    {
+      "leaves_hex": [],
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "leaves_hex": [
+        "00"
+      ],
+      "root": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101"
+      ],
+      "root": "e449187a936d72a12be931fa9e3805c22d852419aff6a60dab9644cc706a052f"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202"
+      ],
+      "root": "bd1a006735cd8a22a057e795ef3eef176b7decaa8cae5f8a30fa7aafe53b23df"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202",
+        "03030303"
+      ],
+      "root": "5494c29929ce13ec62016c60617fa2779dd3dfa1fc051b5e0f0c752f61fd9f05"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202",
+        "03030303",
+        "0404040404"
+      ],
+      "root": "18905e86210bad694f6ea49e44eeb076e9f10dfdebca44235e7b10d7a12ef88f"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202",
+        "03030303",
+        "0404040404",
+        "050505050505"
+      ],
+      "root": "56c4c4023c9be921f7cee7d8e542d02eea9607b839cc2e4f53d5d6269ff90561"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202",
+        "03030303",
+        "0404040404",
+        "050505050505",
+        "06060606060606"
+      ],
+      "root": "15f290e6a28a2633d48b2b7c86adc7d20596296fdb865166ea8a108e050a30e9"
+    },
+    {
+      "leaves_hex": [
+        "00",
+        "0101",
+        "020202",
+        "03030303",
+        "0404040404",
+        "050505050505",
+        "06060606060606",
+        "0707070707070707"
+      ],
+      "root": "0fea274e6bacdb35de214d2f3fe69d083ace91c36a23087a5a7a6eced4088f8c"
+    }
+  ]
+}

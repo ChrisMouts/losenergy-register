@@ -12,9 +12,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check the register
-        run: python3 verify.py
-      - name: Check the verifier against the spec's vectors and the T1 tests
+      - name: Check the verifier against the format's test vectors, and its own tests
         run: |
-          python3 verify.py --self-test tests/test_vectors.json
+          python3 verify.py --self-test sealing_test_vectors.json
           python3 -m unittest discover -s tests -v
+      - name: Check the register
+        run: |
+          if [ -f register/entries.jsonl ]; then
+            python3 verify.py
+            python3 verify.py --tamper-test
+          else
+            echo "No register yet: register/entries.jsonl arrives with the first mirrored entry."
+          fi
