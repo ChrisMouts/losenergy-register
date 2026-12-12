@@ -5,6 +5,7 @@ LosEnergy seals its estimates, calls, rules and tests before the facts they are 
 - **Each sealed item** is one line in `register/entries.jsonl`. The line shows a public label and a salted commitment, never the value itself. The lines are numbered and hash-chained, so nothing can be removed or reordered without it showing.
 - **Each day**, a statement in `roots/` fixes the register as it stands. Two independent RFC 3161 timestamp authorities stamp it, and so does OpenTimestamps, which anchors it in Bitcoin.
 - **When the truth arrives** (the company reports, a later settlement run, the index settles), the record and its salt are published in `reveals/`. Anyone can then recompute the commitment and see that it matches the line sealed earlier.
+- **Rules, tests and documents** are revealed as soon as they are sealed. Their reveal gives the document's path and SHA-256, so a copy shown later can be checked against what was fixed.
 
 The format is `SEALING_FORMAT.md` (version 1).
 
@@ -43,6 +44,14 @@ ots verify roots/DATE.json.ots
 
 The sealing step runs on LosEnergy's server and is written by Vardis. `verify.py` is written by Chris from `SEALING_FORMAT.md` and `sealing_test_vectors.json` alone, without reading the sealing code. The two sides agree only if both follow the format. `python3 verify.py --self-test sealing_test_vectors.json` reproduces every value in the vectors from their inputs.
 
+## History
+
+The register started on 11 December 2026. The first daily statement, dated that day, covers entries 1 to 28; from then on each day's statement is timestamped by two authorities and OpenTimestamps.
+
+Entries 6 to 28 are the estimates for the first nine months of 2026 that we had recorded in our private repository in November. Their labels give those November times, which are our own claim: the independent proof for them starts with the statement of 11 December 2026.
+
+Commits made before 12 December 2026 hold only the checker and a fictitious example register. The real register is copied in from the sealing step every day.
+
 ## What is never here
 
-A value or a salt before its reveal, data files, owner names, or anything about a natural person.
+A value or a salt before its reveal, data files, or anything about a natural person. Labels name the listed companies an item is about, never a person.
