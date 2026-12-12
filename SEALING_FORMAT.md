@@ -181,7 +181,7 @@ verify.py                 Chris's verifier
 sealing_test_vectors.json the vectors below
 ```
 
-**Where it comes from.** The sealing step writes the same layout under `public/` on the `seal` branch of the private repository (`scripts/seal_daily.py`); the public repository mirrors that folder from its first commit, so its history starts with entry 1. Beside it, `private/` holds each record's salt and never leaves the private repository.
+**Where it comes from.** The sealing step writes the same layout under `public/` on the `seal` branch of the private repository (`scripts/seal_daily.py`); the public repository mirrors that folder from its first commit, so its register history starts with entry 1. Beside it, `private/` holds each record's salt and never leaves the private repository.
 
 **Never in it:**
 - a value or salt before its reveal;
