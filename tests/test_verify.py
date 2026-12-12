@@ -227,5 +227,43 @@ class TestWholeRegister(unittest.TestCase):
         self.assertTrue(any("no daily statement for" in w for w in report.warnings))
 
 
+class TestStampTime(unittest.TestCase):
+    """A token is checked as its certificates stood when it was signed (-attime), so a chain that
+    expires later does not undo it; an openssl without -attime is asked again, with a warning."""
+
+    def setUp(self):
+        self.when = dt.datetime(2026, 12, 12, 7, 31, 4, tzinfo=dt.timezone.utc)
+        self.calls = []
+        self._openssl, self._facts = verify._openssl, verify.token_facts
+        verify.token_facts = lambda token: {"time": self.when, "algorithm": "sha256", "imprint": "00"}
+
+    def tearDown(self):
+        verify._openssl, verify.token_facts = self._openssl, self._facts
+
+    def fake(self, refuse_attime=False):
+        def run(args):
+            self.calls.append(list(args))
+            if refuse_attime and "-attime" in args:
+                return subprocess.CompletedProcess(args, 1, "", "ts: Unknown option: -attime\nusage: ts -verify ...")
+            return subprocess.CompletedProcess(args, 0, "Verification: OK\n", "")
+        verify._openssl = run
+
+    def test_the_chain_is_checked_at_the_stamps_own_time(self):
+        self.fake()
+        ok, facts, note = verify.verify_token(Path("."), Path("d.json"), Path("d.alpha.tsr"), "alpha")
+        self.assertTrue(ok)
+        self.assertEqual(note, "")
+        args = self.calls[-1]
+        self.assertEqual(args[args.index("-attime") + 1], str(int(self.when.timestamp())))
+
+    def test_an_openssl_without_attime_is_asked_again_and_says_so(self):
+        self.fake(refuse_attime=True)
+        ok, facts, note = verify.verify_token(Path("."), Path("d.json"), Path("d.alpha.tsr"), "alpha")
+        self.assertTrue(ok)
+        self.assertEqual(len(self.calls), 2)
+        self.assertNotIn("-attime", self.calls[-1])
+        self.assertIn("today's date", note)
+
+
 if __name__ == "__main__":
     unittest.main()
