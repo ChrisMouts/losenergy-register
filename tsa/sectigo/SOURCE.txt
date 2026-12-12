@@ -1,0 +1,4 @@
+# Certificates of the sectigo timestamp authority (http://timestamp.sectigo.com),
+# kept so its tokens can be checked with openssl ts -verify. Written 2026-12-11.
+# file	source	sha256
+chain.pem	the certificates inside the sectigo token 2026-12-11.sectigo.tsr	dd6570c4bb2a9915256bb05aad987a096828d0d23fad5981727424cbd2489786

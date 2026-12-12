@@ -1,0 +1,5 @@
+# Certificates of the digicert timestamp authority (http://timestamp.digicert.com),
+# kept so its tokens can be checked with openssl ts -verify. Written 2026-12-11.
+# file	source	sha256
+chain.pem	the certificates inside the digicert token 2026-12-11.digicert.tsr	b65bce3ebb0be8a8de3a133a0dc76e77399a8bf4c80bab983fa350358e08dfe1
+root.pem	http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt	b52fae9cd8dcf49285f0337cd815deca13fedd31f653bf07f61579451517e18c
