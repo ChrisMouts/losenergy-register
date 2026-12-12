@@ -40,9 +40,9 @@ openssl ts -reply -in roots/DATE.digicert.tsr -text | grep "Time stamp"
 ots verify roots/DATE.json.ots
 ```
 
-## Who wrote what
+## Two independent sides
 
-The sealing step runs on LosEnergy's server and is written by Vardis. `verify.py` is written by Chris from `SEALING_FORMAT.md` and `sealing_test_vectors.json` alone, without reading the sealing code. The two sides agree only if both follow the format. `python3 verify.py --self-test sealing_test_vectors.json` reproduces every value in the vectors from their inputs.
+The sealing step runs on LosEnergy's server; that side is Vardis's. `verify.py` is the other side, Chris's: it was written from `SEALING_FORMAT.md` and `sealing_test_vectors.json` alone, without reading the sealing code. The two sides agree only if both follow the format. `python3 verify.py --self-test sealing_test_vectors.json` reproduces every value in the vectors from their inputs.
 
 ## History
 
