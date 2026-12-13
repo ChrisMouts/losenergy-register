@@ -131,6 +131,8 @@ openssl ts -reply -in roots/DATE.digicert.tsr -text       # prints "Time stamp: 
 ots verify roots/DATE.json.ots                            # OpenTimestamps
 ```
 
+**Check each token at its own time.** Add `-attime` with the token's time, in seconds since 1970, to `openssl ts -verify`, so the certificates are checked as they stood when the authority signed. A certificate that expires later does not undo a stamp made while it was valid. Checked at today's date instead, every DigiCert token fails from November 2031, when its chain's root expires, and every token from 2038. *(Added 12 December 2026, from the checker's side; nothing in the sealing changes.)*
+
 **Each authority's certificates** are kept in `tsa/<authority>/`, with `SOURCE.txt` giving each file, where it came from and its sha256:
 - **FreeTSA:** its root (`cacert.pem`) and signing certificate (`tsa.crt`), from freetsa.org.
 - **The others:** the certificates inside the token (`chain.pem`), and the root (`root.pem`) from the address the chain itself names. These roots are also in every system trust store, so `-CAfile` can point there instead.

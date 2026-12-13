@@ -446,19 +446,37 @@ def _system_trust():
     return []
 
 
+def _attime_unsupported(out):
+    """openssl refused -attime itself (LibreSSL's ts, as on macOS), rather than the token."""
+    text = (out.stderr or "") + (out.stdout or "")
+    return "attime" in text and ("unknown option" in text.lower() or "usage" in text.lower()
+                                 or "invalid" in text.lower())
+
+
 def verify_token(root, statement_path, token, authority):
-    """(verified, facts, message) for one token over one statement file."""
+    """(verified, facts, message) for one token over one statement file.
+
+    The certificates are checked as they stood when the authority signed (-attime, the token's
+    own time), as RFC 3161 intends: a certificate that expires later does not undo a stamp made
+    while it was valid. Checked at today's date instead, every DigiCert token would fail from
+    November 2031, when its chain's root expires, and every token from 2038. An openssl that does
+    not know -attime is asked again without it, and the result says so."""
     ca, untrusted = _trust_files(root, authority)
+    facts = token_facts(token) or {}
     args = ["ts", "-verify", "-data", str(statement_path), "-in", str(token)]
     args += ["-CAfile", str(ca)] if ca else _system_trust()
     if untrusted:
         args += ["-untrusted", str(untrusted)]
-    out = _openssl(args)
-    facts = token_facts(token) or {}
+    when = facts.get("time")
+    note = ""
+    out = _openssl(args + (["-attime", str(int(when.timestamp()))] if when else []))
+    if when and out.returncode != 0 and _attime_unsupported(out):
+        out = _openssl(args)
+        note = " (this openssl cannot check at the stamp's time; checked at today's date)"
     if out.returncode != 0 or "Verification: OK" not in out.stdout:
         reason = (out.stderr.strip().splitlines() or ["no reason given"])[-1]
-        return False, facts, reason
-    return True, facts, ""
+        return False, facts, reason + note
+    return True, facts, note
 
 
 OTS_MAGIC = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94"
@@ -580,6 +598,8 @@ def check_stamps(root, statements, report):
             if not ok:
                 report.fail(6, f"{token.name}: does not verify ({reason})")
                 continue
+            if reason:
+                report.warn(f"{token.name}: verifies{reason}")
             if facts.get("algorithm") not in (None, "sha256"):
                 report.fail(6, f"{token.name}: imprint uses {facts['algorithm']}, not sha256")
             if "imprint" in facts and facts["imprint"] != digest:
