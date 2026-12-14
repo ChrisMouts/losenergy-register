@@ -2,3 +2,4 @@
 # kept so its tokens can be checked with openssl ts -verify. Written 2026-12-11.
 # file	source	sha256
 chain.pem	the certificates inside the sectigo token 2026-12-11.sectigo.tsr	dd6570c4bb2a9915256bb05aad987a096828d0d23fad5981727424cbd2489786
+root.pem	USERTrust RSA Certification Authority, which issued the token's top certificate; that certificate names no address for it, so the root is the one kept in src/power_nowcast/sealing/timestamps.py (KNOWN_ROOTS, by fingerprint, as Mozilla's and Microsoft's root stores hold it). Added 2026-12-14	8a3dbcb92ab1c6277647fe2ab8536b5c982abbfdb1f1df5728e01b906aba953a
